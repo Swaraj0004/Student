@@ -1,4 +1,4 @@
-const jwt = require('jsonwebtoken');
+import jwt from 'jsonwebtoken';
 
 const secretKey = process.env.JWT_SECRET || 'your-secret-key'; // use env in production
 
@@ -7,4 +7,4 @@ const generateToken = (userData) => {
   return jwt.sign(userData, secretKey, { expiresIn: '1h' });
 };
 
-module.exports = generateToken;
+export default generateToken
